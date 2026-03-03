@@ -5,9 +5,18 @@ import { Check, Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/checkbox'
+import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
 
 const Home = () => {
   const [showPassword, setShowPassword] = useState(false)
+  const router = useRouter()
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+   
+    router.push('/dashboard')
+  }
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0b0f14] 
@@ -16,13 +25,7 @@ const Home = () => {
           
         <section className="hidden lg:flex lg:w-1/2 flex-col justify-center items-center p-12 text-white">
           <div className='max-h-[500px] h-full flex flex-col justify-between items-center'>
-            {/* Logo */}
-            {/* <div className="flex items-center gap-2 mb-16">
-              <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-                <div className="w-3 h-3 rounded-full bg-[#0ea5a4]"></div>
-              </div>
-              <span className="text-xl font-semibold">aps</span>
-            </div> */}
+           
 
             <div className='max-w-[600px]'>
 
@@ -87,10 +90,11 @@ const Home = () => {
             </p>
             </div>
 
-            <form className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <Input
                   type="text"
+                  name="first_name"
                   placeholder="First name*"
                   className="w-full h-12 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400"
                 />
@@ -99,23 +103,24 @@ const Home = () => {
               <div>
                 <Input
                   type="text"
+                  name="last_name"
                   placeholder="Last name*"
                   className="w-full h-12 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400"
                 />
               </div>
 
-              {/* Email */}
-              <div>
+             <div>
                 <Input
+                  name="email"
                   type="email"
                   placeholder="Email address*"
                   className="w-full h-12 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400"
                 />
               </div>
 
-              {/* Password */}
               <div className="relative">
                 <Input
+                  name="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Password (8+ characters)*"
                   className="w-full h-12 bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 pr-10"
@@ -134,7 +139,7 @@ const Home = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Checkbox id="terms" className="mt-0.5" />
+                <Checkbox name="terms" id="terms" className="mt-0.5" />
                 <label htmlFor="terms" className="text-sm  leading-relaxed">
                   I agree to Aps's{' '}
                   <a href="#" className="text-blue-600 underline">Terms & Conditions</a>
@@ -147,7 +152,7 @@ const Home = () => {
                 type="submit"
                 className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-medium text-base rounded-full"
               >
-                Create account
+                Go To Dashboard
               </Button>
             </form>
 
